@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анализ платформ международного рекрутинга</title>
+<style>
+  :root {
+    --c-bg: #f8f7f4;
+    --c-surface: #ffffff;
+    --c-border: rgba(0,0,0,0.10);
+    --c-text: #1a1a18;
+    --c-muted: #6b6b66;
+    --c-accent: #2d4fa0;
+    --c-accent-light: #e8eef8;
+    --c-green: #1a6b4a;
+    --c-green-light: #e6f4ed;
+    --c-amber: #8a5200;
+    --c-amber-light: #fef3dc;
+    --c-red: #8a1f1f;
+    --c-red-light: #fdeaea;
+    --c-purple: #4e3b9e;
+    --c-purple-light: #eeedf8;
+    --c-teal: #0d5e4a;
+    --c-teal-light: #e1f5ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .page { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* HEADER */
+  .header { margin-bottom: 48px; }
+  .header-tag {
+    display: inline-block;
+    background: var(--c-accent-light);
+    color: var(--c-accent);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--c-text);
+    margin-bottom: 12px;
+  }
+  .header p {
+    color: var(--c-muted);
+    font-size: 14px;
+    max-width: 640px;
+  }
+
+  /* NAV */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 48px;
+    padding: 16px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+  }
+  .toc a {
+    font-size: 12px;
+    color: var(--c-accent);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid var(--c-border);
+    border-radius: 20px;
+    transition: background .15s;
+  }
+  .toc a:hover { background: var(--c-accent-light); }
+
+  /* SECTION */
+  .section { margin-bottom: 56px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--c-border);
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    background: var(--c-accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section h2 { font-size: 20px; font-weight: 600; }
+
+  /* PLATFORM CARDS */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .p-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .p-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .p-card.blue::before { background: #2d4fa0; }
+  .p-card.teal::before { background: #0d6e56; }
+  .p-card.coral::before { background: #c04828; }
+  .p-card.green::before { background: #2d7a3a; }
+  .p-card.purple::before { background: #534ab7; }
+  .p-name {
+    font-size: 15px; font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .p-url { font-size: 11px; color: var(--c-muted); margin-bottom: 14px; }
+  .p-stat {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .p-stat-label { color: var(--c-muted); }
+  .p-stat-val { font-weight: 500; }
+  .p-model {
+    margin-top: 12px;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .model-saas { background: var(--c-accent-light); color: var(--c-accent); }
+  .model-stop { background: var(--c-green-light); color: var(--c-green); }
+  .model-agent { background: var(--c-purple-light); color: var(--c-purple); }
+  .model-hybrid { background: var(--c-teal-light); color: var(--c-teal); }
+  .model-ops { background: var(--c-amber-light); color: var(--c-amber); }
+
+  /* CONCLUSION BOX */
+  .conclusion {
+    background: var(--c-accent-light);
+    border-left: 3px solid var(--c-accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .conclusion strong { color: var(--c-accent); font-weight: 600; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--c-accent);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--c-border); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .badge-green { background: var(--c-green-light); color: var(--c-green); }
+  .badge-amber { background: var(--c-amber-light); color: var(--c-amber); }
+  .badge-red { background: var(--c-red-light); color: var(--c-red); }
+  .badge-blue { background: var(--c-accent-light); color: var(--c-accent); }
+  .badge-purple { background: var(--c-purple-light); color: var(--c-purple); }
+
+  /* TWO-COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  @media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+  .col-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .col-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .col-card ul { list-style: none; padding: 0; }
+  .col-card ul li {
+    font-size: 13px;
+    color: var(--c-muted);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--c-border);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .col-card ul li:last-child { border-bottom: none; }
+  .li-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--c-accent);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .li-dot.green { background: var(--c-green); }
+  .li-dot.amber { background: var(--c-amber); }
+  .li-dot.red { background: var(--c-red); }
+  .li-dot.purple { background: var(--c-purple); }
+
+  /* CHANNEL GRID */
+  .channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .ch-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .ch-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .ch-icon.blue { background: var(--c-accent-light); }
+  .ch-icon.green { background: var(--c-green-light); }
+  .ch-icon.amber { background: var(--c-amber-light); }
+  .ch-icon.purple { background: var(--c-purple-light); }
+  .ch-icon.teal { background: var(--c-teal-light); }
+  .ch-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .ch-desc { font-size: 12px; color: var(--c-muted); line-height: 1.6; }
+
+  /* SOCIAL TABLE */
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .soc-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .soc-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  }
+  .soc-logo {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .soc-name { font-size: 14px; font-weight: 600; }
+  .soc-row {
+    display: flex; justify-content: space-between;
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .soc-row:last-child { border-bottom: none; }
+  .soc-row span:first-child { color: var(--c-muted); }
+  .soc-row span:last-child { font-weight: 500; }
+
+  /* PAIN POINTS */
+  .pain-list { display: grid; gap: 12px; margin-bottom: 24px; }
+  .pain-item {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex; gap: 14px;
+  }
+  .pain-num {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: var(--c-red-light);
+    color: var(--c-red);
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pain-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .pain-desc { font-size: 13px; color: var(--c-muted); }
+
+  /* COMMISSION VISUAL */
+  .comm-bar-wrap { margin-bottom: 24px; }
+  .comm-row { margin-bottom: 14px; }
+  .comm-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px; margin-bottom: 5px;
+  }
+  .comm-label span:first-child { font-weight: 500; }
+  .comm-label span:last-child { color: var(--c-muted); font-size: 12px; }
+  .comm-track {
+    height: 24px; background: var(--c-border);
+    border-radius: 4px; overflow: hidden;
+    display: flex;
+  }
+  .comm-seg {
+    height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600; color: #fff;
+    transition: width .3s;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .highlight.amber { background: var(--c-amber-light); border-left: 3px solid var(--c-amber); color: var(--c-amber); }
+  .highlight.green { background: var(--c-green-light); border-left: 3px solid var(--c-green); color: var(--c-green); }
+  .highlight.red { background: var(--c-red-light); border-left: 3px solid var(--c-red); color: var(--c-red); }
+  .highlight.purple { background: var(--c-purple-light); border-left: 3px solid var(--c-purple); color: var(--c-purple); }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--c-border); margin: 40px 0; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--c-border);
+    font-size: 12px;
+    color: var(--c-muted);
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .platform-grid { grid-template-columns: 1fr; }
+    .channel-grid { grid-template-columns: 1fr; }
+    .social-grid { grid-template-columns: 1fr; }
+    .section h2 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-tag">Аналитический обзор · 2025</div>
+    <h1>Платформы международного студенческого рекрутинга:<br>стратегии привлечения вузов</h1>
+    <p>Детальный анализ пяти ключевых агрегаторов — их бизнес-модели, механики работы с университетами, каналы привлечения и реальные болевые точки.</p>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#s1">1. Обзор платформ</a>
+    <a href="#s2">2. Механики привлечения</a>
+    <a href="#s3">3. Ценностное предложение</a>
+    <a href="#s4">4. Комиссионная структура</a>
+    <a href="#s5">5. Проблемы вузов</a>
+    <a href="#s6">6. Каналы привлечения</a>
+    <a href="#s7">7. Соцсети</a>
+  </div>
+
+
+  <!-- SECTION 1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Обзор платформ — ключевые показатели пяти игроков</h2>
+    </div>
+
+    <div class="platform-grid">
+
+      <div class="p-card blue">
+        <div class="p-name">ApplyBoard</div>
+        <div class="p-url">applyboard.com</div>
+        <div class="p-stat"><span class="p-stat-label">Основана</span><span class="p-stat-val">2015, Канада</span></div>
+        <div class="p-stat"><span class="p-stat-label">Вузов-партнёров</span><span class="p-stat-val">1 600+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Агенты</span><span class="p-stat-val">6 500+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Инвестиции</span><span class="p-stat-val">$475 млн</span></div>
+        <div class="p-stat"><span class="p-stat-label">Оценка</span><span class="p-stat-val">$3,2 млрд (2021)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Рынки</span><span class="p-stat-val">CA, UK, US, AU</span></div>
+        <span class="p-model model-stop">One-stop shop</span>
+      </div>
+
+      <div class="p-card teal">
+        <div class="p-name">Adventus.io</div>
+        <div class="p-url">adventus.io</div>
+        <div class="p-stat"><span class="p-stat-label">Основана</span><span class="p-stat-val">2018, Австралия</span></div>
+        <div class="p-stat"><span class="p-stat-label">Вузов-партнёров</span><span class="p-stat-val">1 600+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Агенты</span><span class="p-stat-val">8 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Инвестиции</span><span class="p-stat-val">AUD $22 млн</span></div>
+        <div class="p-stat"><span class="p-stat-label">Команда</span><span class="p-stat-val">400+ в 17 странах</span></div>
+        <div class="p-stat"><span class="p-stat-label">Рынки</span><span class="p-stat-val">AU, UK, CA, US, EU</span></div>
+        <span class="p-model model-saas">SaaS marketplace</span>
+      </div>
+
+      <div class="p-card coral">
+        <div class="p-name">Edvoy / Edvoy Edge</div>
+        <div class="p-url">edge.edvoy.com</div>
+        <div class="p-stat"><span class="p-stat-label">Основана</span><span class="p-stat-val">2020 (IEC с 2006)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Вузов-партнёров</span><span class="p-stat-val">750+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Агенты</span><span class="p-stat-val">4 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Студентов</span><span class="p-stat-val">85 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Офисы</span><span class="p-stat-val">14 стран</span></div>
+        <div class="p-stat"><span class="p-stat-label">Рынки</span><span class="p-stat-val">UK, IRE, CA, US, EU</span></div>
+        <span class="p-model model-agent">Agent-led + B2C</span>
+      </div>
+
+      <div class="p-card green">
+        <div class="p-name">MSM Unify</div>
+        <div class="p-url">msmunify.com</div>
+        <div class="p-stat"><span class="p-stat-label">Основана</span><span class="p-stat-val">M Square Media, CA</span></div>
+        <div class="p-stat"><span class="p-stat-label">Вузов-партнёров</span><span class="p-stat-val">1 500+ (21 страна)</span></div>
+        <div class="p-stat"><span class="p-stat-label">Студентов</span><span class="p-stat-val">200 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Программ</span><span class="p-stat-val">50 000+</span></div>
+        <div class="p-stat"><span class="p-stat-label">Стран</span><span class="p-stat-val">17</span></div>
+        <div class="p-stat"><span class="p-stat-label">Модель</span><span class="p-stat-val">Бесплатный доступ</span></div>
+        <span class="p-model model-hybrid">AI marketplace</span>
+      </div>
+
+      <div class="p-card purple">
+        <div class="p-name">StudentOps360</div>
+        <div class="p-url">studentops360.com</div>
+        <div class="p-stat"><span class="p-stat-label">Фокус</span><span class="p-stat-val">Операционный CRM</span></div>
+        <div class="p-stat"><span class="p-stat-label">Продукт</span><span class="p-stat-val">SaaS для агентов</span></div>
+        <div class="p-stat"><span class="p-stat-label">Интеграции</span><span class="p-stat-val">ApplyBoard, прочие</span></div>
+        <div class="p-stat"><span class="p-stat-label">Позиционирование</span><span class="p-stat-val">Back-office платформа</span></div>
+        <div class="p-stat"><span class="p-stat-label">Аудитория</span><span class="p-stat-val">Агенты / вузы</span></div>
+        <div class="p-stat"><span class="p-stat-label">Данные</span><span class="p-stat-val">Ограниченно</span></div>
+        <span class="p-model model-ops">Ops / CRM tool</span>
+      </div>
+
+    </div>
+
+    <div class="conclusion">
+      <strong>Вывод:</strong> Рынок делится на две модели: <strong>маркетплейс-агрегаторы</strong> (ApplyBoard, Adventus, MSM Unify — акцент на масштаб сети агентов и вузов) и <strong>агентско-ориентированные платформы</strong> (Edvoy — сочетание B2B и B2C, StudentOps360 — чистый операционный инструмент). ApplyBoard и Adventus лидируют по числу партнёров; Edvoy и MSM Unify сильны в конкретных географических нишах.
+    </div>
+  </div>
+
+
+  <!-- SECTION 2 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Как платформы привлекают вузы — основные механики</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Платформа</th>
+            <th>Главный аргумент</th>
+            <th>Первый контакт</th>
+            <th>Модель входа</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ApplyBoard</strong></td>
+            <td>«Доступ к 6 500+ проверенным агентам и 1,5 млн студентов»</td>
+            <td>Outreach через Partnership команду + конференции (ICEF, PIE)</td>
+            <td>Бесплатное размещение + платные аналитика и продвижение</td>
+          </tr>
+          <tr>
+            <td><strong>Adventus.io</strong></td>
+            <td>«Нейтральный маркетплейс: 0% комиссионной предвзятости, аналитика в реальном времени»</td>
+            <td>Partnership Directors с опытом 20+ лет из самих вузов</td>
+            <td>Бесплатный базовый листинг → Premium Membership → Adventus Drive</td>
+          </tr>
+          <tr>
+            <td><strong>Edvoy</strong></td>
+            <td>«15 лет опыта IEC Abroad + AI-платформа + локальные офисы в 14 странах»</td>
+            <td>Личные встречи команд Business Development по регионам</td>
+            <td>Стратегическое партнёрство (MoU), TNE-брокеридж, события</td>
+          </tr>
+          <tr>
+            <td><strong>MSM Unify</strong></td>
+            <td>«Бесплатный вход, 200 000+ студентов, 21 направление, AI-matching»</td>
+            <td>Существующая офисная сеть MSM в 17 странах</td>
+            <td>Бесплатный листинг + платные BPO/маркетинговые услуги</td>
+          </tr>
+          <tr>
+            <td><strong>StudentOps360</strong></td>
+            <td>«CRM и автоматизация операций для агентов, интеграция с маркетплейсами»</td>
+            <td>Прямой outreach к агентам и вузам через цифровые каналы</td>
+            <td>SaaS-подписка</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Типичные аргументы при первом контакте</h4>
+        <ul>
+          <li><span class="li-dot"></span>«Ваша команда не может ездить в каждую страну — мы ваш глобальный охват»</li>
+          <li><span class="li-dot green"></span>«Мы уже проверили 8 000 агентов за вас»</li>
+          <li><span class="li-dot amber"></span>«90% заявок через нас получают оффер» (Adventus)</li>
+          <li><span class="li-dot purple"></span>«Один партнёр вместо сотен агентских договоров»</li>
+          <li><span class="li-dot red"></span>«Аналитика покажет, откуда реально приходят студенты»</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Ключевые триггеры для вузов</h4>
+        <ul>
+          <li><span class="li-dot"></span>Снижение бюджетов на международный рекрутинг</li>
+          <li><span class="li-dot red"></span>Необходимость диверсификации географии студентов</li>
+          <li><span class="li-dot amber"></span>Конкуренция за студентов из Индии, Китая, Бангладеш</li>
+          <li><span class="li-dot green"></span>Отсутствие собственных данных по рынкам-источникам</li>
+          <li><span class="li-dot purple"></span>Нехватка ресурсов для управления агентской сетью</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="conclusion">
+      <strong>Вывод:</strong> Платформы апеллируют к трём универсальным болям вузов — <strong>масштаб охвата</strong> (агенты в 30–40 странах), <strong>операционная эффективность</strong> (один договор вместо сотни) и <strong>аналитика</strong> (данные о студенческих потоках, которых у вузов нет самостоятельно). Adventus и ApplyBoard делают ставку на экспертизу Partnership Directors с опытом работы в самих университетах — это снижает недоверие со стороны вузов.
+    </div>
+  </div>
+
+
+  <!-- SECTION 3 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Что платформы предлагают вузам — ценностное предложение</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Услуга / инструмент</th>
+            <th>ApplyBoard</th>
+            <th>Adventus.io</th>
+            <th>Edvoy</th>
+            <th>MSM Unify</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Листинг курсов</td>
+            <td><span class="badge badge-green">✓ Бесплатно</span></td>
+            <td><span class="badge badge-green">✓ Бесплатно</span></td>
+            <td><span class="badge badge-green">✓ Бесплатно</span></td>
+            <td><span class="badge badge-green">✓ Бесплатно</span></td>
+          </tr>
+          <tr>
+            <td>Сеть верифицированных агентов</td>
+            <td><span class="badge badge-green">6 500+</span></td>
+            <td><span class="badge badge-green">8 000+</span></td>
+            <td><span class="badge badge-blue">4 000+</span></td>
+            <td><span class="badge badge-blue">Верифицированные</span></td>
+          </tr>
+          <tr>
+            <td>Проверка документов / admissions QA</td>
+            <td><span class="badge badge-blue">Частично</span></td>
+            <td><span class="badge badge-green">Полная проверка</span></td>
+            <td><span class="badge badge-blue">AI + эксперты</span></td>
+            <td><span class="badge badge-blue">Ручная + AI</span></td>
+          </tr>
+          <tr>
+            <td>Аналитика и data intelligence</td>
+            <td><span class="badge badge-blue">Базовая</span></td>
+            <td><span class="badge badge-green">Premium Analytics</span></td>
+            <td><span class="badge badge-blue">Студ. исследования</span></td>
+            <td><span class="badge badge-blue">AI matching</span></td>
+          </tr>
+          <tr>
+            <td>Продвижение вуза агентам</td>
+            <td><span class="badge badge-amber">Платно</span></td>
+            <td><span class="badge badge-amber">Adventus Drive</span></td>
+            <td><span class="badge badge-amber">Ивенты + EDM</span></td>
+            <td><span class="badge badge-amber">Диджитал-маркетинг</span></td>
+          </tr>
+          <tr>
+            <td>Локальное представительство</td>
+            <td><span class="badge badge-blue">Ограниченно</span></td>
+            <td><span class="badge badge-green">17 рынков-источников</span></td>
+            <td><span class="badge badge-green">14 офисов</span></td>
+            <td><span class="badge badge-green">17 стран</span></td>
+          </tr>
+          <tr>
+            <td>Admissions outsourcing (APS)</td>
+            <td><span class="badge badge-red">Нет</span></td>
+            <td><span class="badge badge-green">Adventus Pro Services</span></td>
+            <td><span class="badge badge-red">Нет</span></td>
+            <td><span class="badge badge-blue">BPO-услуги</span></td>
+          </tr>
+          <tr>
+            <td>TNE / dual degree брокеридж</td>
+            <td><span class="badge badge-red">Нет</span></td>
+            <td><span class="badge badge-red">Нет</span></td>
+            <td><span class="badge badge-green">Да (MENA, SA)</span></td>
+            <td><span class="badge badge-blue">Частично</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4>🎓 Для вузов</h4>
+        <ul>
+          <li><span class="li-dot"></span>Доступ к тысячам агентов через один договор</li>
+          <li><span class="li-dot green"></span>Снижение нагрузки на admissions-команду</li>
+          <li><span class="li-dot"></span>Аналитика: откуда приходят студенты, конкуренты</li>
+          <li><span class="li-dot amber"></span>Таргетированное продвижение конкретным агентам</li>
+          <li><span class="li-dot purple"></span>Возможность выйти на новые рынки без физического присутствия</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>🤝 Для агентов</h4>
+        <ul>
+          <li><span class="li-dot green"></span>100% комиссии (Adventus) или 70–80% (ApplyBoard)</li>
+          <li><span class="li-dot"></span>Единая форма заявки на все вузы</li>
+          <li><span class="li-dot"></span>CRM и трекинг заявок на одной платформе</li>
+          <li><span class="li-dot amber"></span>Обучение, вебинары, доступ к партнёрству с вузами</li>
+          <li><span class="li-dot purple"></span>Автоматизация документооборота и invoicing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="conclusion">
+      <strong>Вывод:</strong> Все платформы предлагают вузам одно базовое благо — <strong>масштаб за счёт агентской сети</strong> при минимуме собственных затрат. Дифференциация идёт через глубину сервиса: Adventus — лидер по аналитике и QA; Edvoy — по TNE и локальным партнёрствам; MSM Unify — по широте охвата и AI-матчингу. Для агентов же все платформы конкурируют главным образом через <strong>размер комиссии и удобство инструментов</strong>.
+    </div>
+  </div>
+
+
+  <!-- SECTION 4 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Комиссионная структура — рыночные бенчмарки</h2>
+    </div>
+
+    <div class="highlight amber">
+      ⚠️ Стандартная агентская комиссия вуза агенту: <strong>10–15% от tuition fee</strong> (первый год). Традиционные мастер-агенты удерживали 25–50% этой суммы как собственную маржу.
+    </div>
+
+    <div class="comm-bar-wrap">
+
+      <div class="comm-row">
+        <div class="comm-label">
+          <span>Традиционная модель (мастер-агент)</span>
+          <span>Агент получает ~50–75% от комиссии вуза</span>
+        </div>
+        <div class="comm-track">
+          <div class="comm-seg" style="width:25%;background:#8a1f1f;">Мастер-агент 25–50%</div>
+          <div class="comm-seg" style="width:50%;background:#c04828;">Суб-агент 50–75%</div>
+          <div class="comm-seg" style="width:25%;background:#e8a090;">Вуз платит 100%</div>
+        </div>
+      </div>
+
+      <div class="comm-row">
+        <div class="comm-label">
+          <span>Adventus.io (SaaS-модель)</span>
+          <span>Агент получает 100% комиссии; Adventus зарабатывает на лицензии и аналитике</span>
+        </div>
+        <div class="comm-track">
+          <div class="comm-seg" style="width:100%;background:#0d6e56;">Агент 100% · Adventus = SaaS-лицензия отдельно</div>
+        </div>
+      </div>
+
+      <div class="comm-row">
+        <div class="comm-label">
+          <span>ApplyBoard (One-stop shop)</span>
+          <span>Агент получает ~70–80%; ApplyBoard удерживает ~20–30%</span>
+        </div>
+        <div class="comm-track">
+          <div class="comm-seg" style="width:25%;background:#185fa5;">ApplyBoard ~20–30%</div>
+          <div class="comm-seg" style="width:75%;background:#378add;">Агент ~70–80%</div>
+        </div>
+      </div>
+
+      <div class="comm-row">
+        <div class="comm-label">
+          <span>MSM Unify</span>
+          <span>Бесплатный вход; вознаграждение из партнёрских соглашений с вузами</span>
+        </div>
+        <div class="comm-track">
+          <div class="comm-seg" style="width:20%;background:#534ab7;">MSM</div>
+          <div class="comm-seg" style="width:80%;background:#7f77dd;">Агент / партнёр</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Платформа</th>
+            <th>Что платит вуз</th>
+            <th>Что получает агент</th>
+            <th>Монетизация платформы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ApplyBoard</strong></td>
+            <td>Стандартная комиссия ~10–15% tuition</td>
+            <td>70–80% от комиссии вуза</td>
+            <td>20–30% удержание + платные услуги</td>
+          </tr>
+          <tr>
+            <td><strong>Adventus.io</strong></td>
+            <td>Стандартная комиссия + SaaS-лицензия для вуза (Premium)</td>
+            <td>100% от комиссии вуза</td>
+            <td>SaaS-лицензии агентов + Premium Analytics для вузов</td>
+          </tr>
+          <tr>
+            <td><strong>Edvoy</strong></td>
+            <td>Стандартная комиссия</td>
+            <td>Комиссия по договору</td>
+            <td>Партнёрское вознаграждение + события + BDO-услуги</td>
+          </tr>
+          <tr>
+            <td><strong>MSM Unify</strong></td>
+            <td>Партнёрское соглашение</td>
+            <td>По структуре агентского договора</td>
+            <td>Партнёрские соглашения + платные BPO и маркетинг</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion">
+      <strong>Вывод:</strong> Модель Adventus — революционный разрыв с традиционной схемой: вместо «доли от комиссии» — <strong>SaaS-лицензия</strong>. Это снимает конфликт интересов и делает платформу нейтральной. ApplyBoard, удерживая 20–30%, действует как современный мастер-агент. Для вузов с точки зрения совокупных затрат обе модели могут быть сопоставимы, но <strong>прозрачность комиссии</strong> стала ключевым аргументом новых платформ в конкуренции за агентов.
+    </div>
+  </div>
+
+
+  <!-- SECTION 5 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Проблемы, с которыми сталкиваются вузы при работе с агрегаторами</h2>
+    </div>
+
+    <div class="pain-list">
+
+      <div class="pain-item">
+        <div class="pain-num">1</div>
+        <div>
+          <div class="pain-title">Низкое качество заявок</div>
+          <div class="pain-desc">Попытки работы напрямую со студентами через AI-ассистированные заявки показали, что качество документов оставалось неудовлетворительным. Даже при наличии формальной проверки агрегаторами, до 30% заявок на момент подачи в вуз не соответствуют требованиям приёма (данные Adventus). Вузы вынуждены тратить ресурсы admissions-команды на дополнительную фильтрацию.</div>
+        </div>
+      </div>
+
+      <div class="pain-item">
+        <div class="pain-num">2</div>
+        <div>
+          <div class="pain-title">Непрозрачность субагентских сетей</div>
+          <div class="pain-desc">Платформы заявляют о «проверенных», «надёжных» агентах, однако детали процедур проверки остаются закрытыми. При сетях в 6 000–10 000 субагентов реальное качество due diligence вызывает сомнения у регуляторов и экспертов рынка. Вузы не имеют прямого контроля над тем, кто и как представляет их в источниковых странах.</div>
+        </div>
+      </div>
+
+      <div class="pain-item">
+        <div class="pain-num">3</div>
+        <div>
+          <div class="pain-title">«Коммодитизация» университета</div>
+          <div class="pain-desc">Когда вуз присутствует на нескольких агрегаторах наряду с 1 500 другими учреждениями, его бренд становится одной строкой в списке. Платформы, аккумулируя студенческий спрос, получают рыночную власть над вузами — особенно над теми, у кого нет ресурсов на самостоятельный рекрутинг. Вузы рискуют стать взаимозаменяемым «товаром» на маркетплейсе.</div>
+        </div>
+      </div>
+
+      <div class="pain-item">
+        <div class="pain-num">4</div>
+        <div>
+          <div class="pain-title">Проблемы с интеграцией систем</div>
+          <div class="pain-desc">Несмотря на рост платформ, большинство из них с трудом интегрируется с собственными SIS/CRM вузов. Обмен данными в реальном времени остаётся узким местом: агрегаторы должны «разговаривать» с системами вузов, иначе возникают дублирование, ошибки и задержки в обработке заявок — всё это повышает операционную нагрузку на вуз.</div>
+        </div>
+      </div>
+
+      <div class="pain-item">
+        <div class="pain-num">5</div>
+        <div>
+          <div class="pain-title">Снижение подотчётности за информирование студентов</div>
+          <div class="pain-desc">Ряд экспертов фиксирует: агрегаторная модель снижает ответственность, которую вузы ощущают за полноценное информирование абитуриентов. Субагентская культура, поощряющая максимальный объём заявок, нередко ставит количество выше качества консультирования, что создаёт репутационные риски для университетов.</div>
+        </div>
+      </div>
+
+      <div class="pain-item">
+        <div class="pain-num">6</div>
+        <div>
+          <div class="pain-title">Зависимость от платформы и потеря прямых каналов</div>
+          <div class="pain-desc">Вузы, активно делегирующие рекрутинг платформам, рискуют утратить прямые отношения с агентами и студентами. При смене условий платформы или её уходе с рынка (как это случилось с SchoolApply) вуз оказывается без независимой рекрутинговой инфраструктуры.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="conclusion">
+      <strong>Вывод:</strong> Центральная дилемма для вуза — <strong>эффективность vs. контроль</strong>. Агрегаторы решают реальную проблему масштаба и операционной нагрузки, но создают новые: потерю прямых агентских отношений, зависимость от платформы и риск «обезличивания» бренда. Наиболее прагматичная стратегия — использовать платформы как <strong>дополнительный канал</strong>, сохраняя при этом прямую работу с ключевыми рынками.
+    </div>
+  </div>
+
+
+  <!-- SECTION 6 -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Каналы привлечения вузов — как платформы закрывают партнёрство</h2>
+    </div>
+
+    <div class="channel-grid">
+
+      <div class="ch-card">
+        <div class="ch-icon blue">👥</div>
+        <div class="ch-title">Partnership Directors (прямые продажи)</div>
+        <div class="ch-desc">Adventus и Edvoy формируют команды ex-университетских специалистов (20+ лет опыта) с территориальным распределением. Личные отношения и доверие — основной инструмент закрытия сделки. Adventus имеет директоров во всех крупных направлениях (UK, CA, AU, US, EU).</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-icon green">🎪</div>
+        <div class="ch-title">Отраслевые конференции и выставки</div>
+        <div class="ch-desc">ICEF, The PIE Live, AIRC, NAFSA — ключевые площадки. Все крупные платформы имеют стенды и спонсорство. Adventus Drive включает «Institution Spotlights» — мероприятия с 110+ агентами из целевых стран, на которые вузы приглашаются как партнёры.</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-icon amber">📰</div>
+        <div class="ch-title">Контент-маркетинг и PR</div>
+        <div class="ch-desc">The PIE News, ICEF Monitor, University World News — главные медиа-каналы для вузов. Платформы публикуют исследования (Edvoy Student Preferences Report), кейсы партнёрств (Adventus + London Metropolitan University) и аналитику рынка, позиционируя себя как экспертов.</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-icon purple">🏫</div>
+        <div class="ch-title">Туры по школам и образовательные роад-шоу</div>
+        <div class="ch-desc">MSM Unify организует High School Tours, через которые вузы получают прямой выход на студентов в целевых странах. Edvoy проводит Excellence Awards с вузами-спонсорами в Индии, Шри-Ланке, Бангладеш — прямое B2B-взаимодействие с admissions командами.</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-icon teal">🤝</div>
+        <div class="ch-title">Рейтинговые и медиа-партнёрства</div>
+        <div class="ch-desc">ApplyBoard интегрирован в THE World University Rankings как «Apply Now» кнопка. QS сотрудничает с другими платформами. Это создаёт у вузов ощущение, что присутствие на платформе — необходимое условие видимости для студентов, уже изучающих рейтинги.</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-icon blue">📧</div>
+        <div class="ch-title">Email outreach и демо-запросы</div>
+        <div class="ch-desc">Все платформы имеют стандартный CTA «Request a demo» / «Contact our Partnership team» на сайте. Входящий трафик агрегируется через SEO и рекламу. Adventus и MSM дополнительно используют push-уведомления для агентов как косвенный канал давления на вузы («агенты спрашивают ваш вуз»).</div>
+      </div>
+
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Канал</th>
+            <th>Adventus</th>
+            <th>ApplyBoard</th>
+            <th>Edvoy</th>
+            <th>MSM Unify</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Прямые продажи (Partnership Directors)</td>
+            <td><span class="badge badge-green">Основной</span></td>
+            <td><span class="badge badge-green">Основной</span></td>
+            <td><span class="badge badge-green">Основной</span></td>
+            <td><span class="badge badge-blue">Есть</span></td>
+          </tr>
+          <tr>
+            <td>Конференции (ICEF, PIE, AIRC)</td>
+            <td><span class="badge badge-green">Активно</span></td>
+            <td><span class="badge badge-green">Активно</span></td>
+            <td><span class="badge badge-green">Активно</span></td>
+            <td><span class="badge badge-blue">Умеренно</span></td>
+          </tr>
+          <tr>
+            <td>Контент / исследования</td>
+            <td><span class="badge badge-green">Высокий объём</span></td>
+            <td><span class="badge badge-blue">Умеренно</span></td>
+            <td><span class="badge badge-green">Высокий объём</span></td>
+            <td><span class="badge badge-blue">Умеренно</span></td>
+          </tr>
+          <tr>
+            <td>Рейтинговые партнёрства (THE, QS)</td>
+            <td><span class="badge badge-amber">Ограниченно</span></td>
+            <td><span class="badge badge-green">THE partnership</span></td>
+            <td><span class="badge badge-amber">Ограниченно</span></td>
+            <td><span class="badge badge-amber">Ограниченно</span></td>
+          </tr>
+          <tr>
+            <td>Образовательные туры / роад-шоу</td>
+            <td><span class="badge badge-blue">Institution Spotlights</span></td>
+            <td><span class="badge badge-amber">Ограниченно</span></td>
+            <td><span class="badge badge-green">Excellence Awards</span></td>
+            <td><span class="badge badge-green">High School Tours</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="conclusion">
+      <strong>Вывод:</strong> Прямые продажи через опытных Partnership Directors остаются <strong>главным закрывающим каналом</strong> для всех крупных платформ — доверие в B2B-образовании строится на личных отношениях. Конференции и отраслевые медиа работают на осведомлённость и формирование доверия к платформе. Наиболее нестандартный инструмент — интеграция в рейтинговые сайты (ApplyBoard + THE), создающая у вузов восприятие платформы как <strong>инфраструктуры рынка</strong>, а не просто ещё одного агента.
+    </div>
+  </div>
+
+
+  <!-- SECTION 7 -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Соцсети как канал привлечения вузов — роль в B2B-воронке</h2>
+    </div>
+
+    <div class="highlight purple">
+      📌 Важный контекст: соцсети в этом рынке работают <strong>не на прямое закрытие сделки</strong> с вузом, а на формирование репутации, демонстрацию экспертизы и поддержание отношений с уже подключёнными партнёрами.
+    </div>
+
+    <div class="social-grid">
+
+      <div class="soc-card">
+        <div class="soc-header">
+          <div class="soc-logo" style="background:#0077b5;">in</div>
+          <div>
+            <div class="soc-name">Adventus.io — LinkedIn</div>
+          </div>
+        </div>
+        <div class="soc-row"><span>Роль в воронке</span><span><span class="badge badge-green">Средний+верхний уровень</span></span></div>
+        <div class="soc-row"><span>Контент для вузов</span><span>Кейсы партнёрств, данные по рынкам, новые продукты (Drive)</span></div>
+        <div class="soc-row"><span>Контент для агентов</span><span>Вакансии, обновления платформы, вебинары</span></div>
+        <div class="soc-row"><span>B2B-эффективность</span><span>Высокая — вузы следят за активностью</span></div>
+        <div class="soc-row"><span>Примечание</span><span>Forbes India-интервью CEO — сигнал для крупных вузов</span></div>
+      </div>
+
+      <div class="soc-card">
+        <div class="soc-header">
+          <div class="soc-logo" style="background:#0077b5;">in</div>
+          <div>
+            <div class="soc-name">ApplyBoard — LinkedIn</div>
+          </div>
+        </div>
+        <div class="soc-row"><span>Роль в воронке</span><span><span class="badge badge-blue">Верхний уровень</span></span></div>
+        <div class="soc-row"><span>Контент для вузов</span><span>Объявления о партнёрствах, финансирование, новые рынки</span></div>
+        <div class="soc-row"><span>Контент для агентов</span><span>Продуктовые обновления, обучение, вебинары</span></div>
+        <div class="soc-row"><span>B2B-эффективность</span><span>Средняя — больше фокус на найм и PR</span></div>
+        <div class="soc-row"><span>Примечание</span><span>Unicorn-статус усиливает credibility для вузов</span></div>
+      </div>
+
+      <div class="soc-card">
+        <div class="soc-header">
+          <div class="soc-logo" style="background:#0077b5;">in</div>
+          <div>
+            <div class="soc-name">Edvoy — LinkedIn</div>
+          </div>
+        </div>
+        <div class="soc-row"><span>Роль в воронке</span><span><span class="badge badge-green">Средний уровень (отношения)</span></span></div>
+        <div class="soc-row"><span>Контент для вузов</span><span>Встречи с университетскими представителями, MoU-анонсы</span></div>
+        <div class="soc-row"><span>Контент для агентов</span><span>Excellence Awards, обучение, страновые обновления</span></div>
+        <div class="soc-row"><span>B2B-эффективность</span><span>Высокая — публичные встречи создают social proof</span></div>
+        <div class="soc-row"><span>Примечание</span><span>Публикации о встречах с London Met, MENA-партнёрствах</span></div>
+      </div>
+
+      <div class="soc-card">
+        <div class="soc-header">
+          <div class="soc-logo" style="background:#0077b5;">in</div>
+          <div>
+            <div class="soc-name">MSM Unify — LinkedIn</div>
+          </div>
+        </div>
+        <div class="soc-row"><span>Роль в воронке</span><span><span class="badge badge-amber">Верхний уровень (осведомлённость)</span></span></div>
+        <div class="soc-row"><span>Контент для вузов</span><span>Данные о рынке, новые направления, партнёрства с ETS</span></div>
+        <div class="soc-row"><span>Контент для агентов</span><span>Обновления платформы, страновые вебинары</span></div>
+        <div class="soc-row"><span>B2B-эффективность</span><span>Средняя — менее персонализированный подход</span></div>
+        <div class="soc-row"><span>Примечание</span><span>ETS-партнёрство усиливает академическую credibility</span></div>
+      </div>
+
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Платформа</th>
+            <th>LinkedIn</th>
+            <th>Twitter/X</th>
+            <th>Facebook / Instagram</th>
+            <th>YouTube / вебинары</th>
+            <th>Основная роль соцсетей в B2B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Adventus.io</strong></td>
+            <td><span class="badge badge-green">Активно (B2B)</span></td>
+            <td><span class="badge badge-amber">Умеренно</span></td>
+            <td><span class="badge badge-blue">B2C студенты</span></td>
+            <td><span class="badge badge-green">Вебинары для агентов</span></td>
+            <td>Thought leadership + credibility для вузов</td>
+          </tr>
+          <tr>
+            <td><strong>ApplyBoard</strong></td>
+            <td><span class="badge badge-green">Активно (найм + PR)</span></td>
+            <td><span class="badge badge-blue">Умеренно</span></td>
+            <td><span class="badge badge-blue">B2C студенты</span></td>
+            <td><span class="badge badge-green">Обучающий контент</span></td>
+            <td>Brand awareness + credibility через инвестиции</td>
+          </tr>
+          <tr>
+            <td><strong>Edvoy</strong></td>
+            <td><span class="badge badge-green">Активно (партнёрства)</span></td>
+            <td><span class="badge badge-amber">Умеренно</span></td>
+            <td><span class="badge badge-green">Активно (B2C)</span></td>
+            <td><span class="badge badge-blue">Умеренно</span></td>
+            <td>Social proof через публичные встречи с вузами</td>
+          </tr>
+          <tr>
+            <td><strong>MSM Unify</strong></td>
+            <td><span class="badge badge-blue">Умеренно</span></td>
+            <td><span class="badge badge-amber">Слабо</span></td>
+            <td><span class="badge badge-blue">B2C студенты</span></td>
+            <td><span class="badge badge-blue">Вебинары</span></td>
+            <td>Осведомлённость + агентское обучение</td>
+          </tr>
+          <tr>
+            <td><strong>StudentOps360</strong></td>
+            <td><span class="badge badge-blue">Умеренно</span></td>
+            <td><span class="badge badge-amber">Слабо</span></td>
+            <td><span class="badge badge-amber">Слабо</span></td>
+            <td><span class="badge badge-amber">Минимально</span></td>
+            <td>Продуктовый outreach к агентам</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight green">
+      ✅ Наиболее эффективный формат в LinkedIn для привлечения вузов: <strong>публикация о встрече с представителем конкретного вуза</strong> (фото + краткий итог переговоров). Edvoy использует это систематически — каждая встреча с university representative публикуется, создавая social proof для других вузов.
+    </div>
+
+    <div class="conclusion">
+      <strong>Вывод:</strong> Соцсети в B2B-воронке на вузы выполняют прежде всего <strong>функцию «подогрева» и social proof</strong>, а не прямой лидогенерации. LinkedIn — единственная площадка, где все платформы ведут осознанную B2B-активность. Эффективнее всего работают: (1) публичные анонсы партнёрств с конкретными вузами, (2) авторские исследования рынка от команды платформы, (3) видео-встречи и вебинары с university speakers. Facebook, Instagram и Twitter используются преимущественно для <strong>B2C-коммуникации со студентами</strong>, а не для привлечения вузов.
+    </div>
+  </div>
+
+  <div class="footer">
+    Аналитический обзор на основе открытых данных: ICEF Monitor, The PIE News, AgentBee, официальные сайты платформ · 2025
+  </div>
+
+</div>
+</body>
+</html>
